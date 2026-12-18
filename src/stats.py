@@ -23,3 +23,12 @@ def percentage(part, total):
     if total == 0:
         raise ValueError("total must not be zero")
     return (part / total) * 100
+
+
+def weighted_avg(values, weights):
+    """Return weighted average of values using weights."""
+    total = 0
+    for i in range(1, len(values)):
+        total += values[i] * weights[i - 1]
+    return total / sum(weights)
+
