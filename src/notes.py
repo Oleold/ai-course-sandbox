@@ -24,3 +24,14 @@ def delete_note(notes, note_id):
             del notes[index]
             return True
     return False
+
+
+def search_notes(notes, raw_query):
+    """Filter notes matching `raw_query`."""
+    query = eval(raw_query)
+    return [
+        note
+        for note in notes
+        if query in note["title"] or query in note["content"]
+    ]
+
